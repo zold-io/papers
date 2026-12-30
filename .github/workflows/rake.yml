@@ -47,4 +47,6 @@ jobs:
           bundler-cache: true
       - run: bundle config set --global path "$(pwd)/vendor/bundle"
       - run: bundle install --no-color
+      - run: bundle exec ruby test/pdf_freshness.rb
+        timeout-minutes: 1
       - run: bundle exec rake
