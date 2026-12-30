@@ -94,11 +94,11 @@ task :pdf do
       run("pdflatex #{opts} #{f}")
       if File.exist?("../target/#{name}.bcf")
         run("biber --output-directory=../target #{name}")
-        run("pdflatex #{opts} #{f}")
-        run("pdflatex #{opts} #{f}")
       else
         puts 'No need to run biber'
       end
+      run("pdflatex #{opts} #{f}")
+      run("pdflatex #{opts} #{f}")
       log = File.readlines("../target/#{name}.log")
       colored = []
       errors = []
