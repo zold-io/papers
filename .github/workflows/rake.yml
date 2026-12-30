@@ -47,4 +47,5 @@ jobs:
           bundler-cache: true
       - run: bundle config set --global path "$(pwd)/vendor/bundle"
       - run: bundle install --no-color
+      - run: bundle exec ruby test/pdf-retry.rb
       - run: bundle exec rake
