@@ -83,11 +83,13 @@ task :pdf do
   FileUtils.mkdir_p('target')
   Dir.chdir('tex') do
     opts = "-shell-escape -halt-on-error -interaction=errorstopmode -output-directory=../target"
+    shared = Dir['{_version.tex,main.cls,deck.cls,../main.bib,../images/**/*}']
+      .select { |input| File.file?(input) }.map { |input| File.mtime(input) }.max
     Dir['**/*.tex'].each do |f|
       next if f.start_with?('_')
       name = File.basename(f, '.tex')
       pdf = "../target/#{name}.pdf"
-      if File.exist?(pdf) && File.mtime(pdf) > File.mtime(f)
+      if File.exist?(pdf) && File.mtime(pdf) > [File.mtime(f), shared].compact.max
         puts "PDF is up to date: #{pdf}"
         next
       end
