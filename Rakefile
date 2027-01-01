@@ -114,6 +114,7 @@ task :pdf do
       unless errors.empty?
         puts(colored.join)
         puts errors.join("\n")
+        FileUtils.rm_f(pdf)
         raise "LaTeX output is not clean for #{f}, there are #{errors.count} errors, see above"
       end
     end
